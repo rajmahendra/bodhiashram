@@ -1,0 +1,47 @@
+{{ $lang := .Page.Site.Language.Lang }}
+{{ $c := index hugo.Data.contribute $lang }}
+
+<div class="section-header">
+  <h2>{{ $c.ways_title }}</h2>
+</div>
+
+<div class="cards-grid three-col my-6">
+  {{ range $c.ways }}
+  <article class="card pillar-card">
+    <div class="pillar-icon">{{ .icon }}</div>
+    <h3>{{ .title }}</h3>
+    <p>{{ .description }}</p>
+  </article>
+  {{ end }}
+</div>
+
+<div class="card contribute-bank-card my-6">
+  <h3>{{ $c.bank.heading }}</h3>
+  <p class="small-muted" style="margin-bottom:1rem;">{{ $c.bank.note }}</p>
+  <div class="founder-meta-grid">
+    <div>
+      <small class="small-muted">ACCOUNT NAME</small>
+      <strong>{{ $c.bank.account_name }}</strong>
+    </div>
+    <div>
+      <small class="small-muted">BANK & BRANCH</small>
+      <strong>{{ $c.bank.bank_name }}</strong>
+    </div>
+    <div>
+      <small class="small-muted">ACCOUNT NUMBER</small>
+      <strong>{{ $c.bank.account_number }}</strong>
+    </div>
+    <div>
+      <small class="small-muted">IFSC CODE</small>
+      <strong>{{ $c.bank.ifsc }}</strong>
+    </div>
+    <div>
+      <small class="small-muted">UPI ID</small>
+      <strong>{{ $c.bank.upi_id }}</strong>
+    </div>
+    <div>
+      <small class="small-muted">CONFIRMATION EMAIL</small>
+      <strong><a href="mailto:{{ $c.bank.email }}">{{ $c.bank.email }}</a></strong>
+    </div>
+  </div>
+</div>

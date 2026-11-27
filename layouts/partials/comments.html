@@ -1,0 +1,21 @@
+{{ if and .Site.Params.comments.enabled (ne .Params.comments false) }}
+<section class="comments-section" aria-label="Comments">
+  <h3>{{ i18n "comments_heading" }}</h3>
+  <p class="small-muted">Sign in with GitHub to join the mindful conversation below.</p>
+  <script src="https://giscus.app/client.js"
+          data-repo="{{ .Site.Params.comments.repo }}"
+          data-repo-id="{{ .Site.Params.comments.repoId }}"
+          data-category="{{ .Site.Params.comments.category }}"
+          data-category-id="{{ .Site.Params.comments.categoryId }}"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="preferred_color_scheme"
+          data-lang="{{ .Site.Language.Lang }}"
+          crossorigin="anonymous"
+          async>
+  </script>
+</section>
+{{ end }}

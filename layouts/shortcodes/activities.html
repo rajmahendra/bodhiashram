@@ -1,0 +1,41 @@
+{{ $lang := .Page.Site.Language.Lang }}
+{{ $data := index hugo.Data.activities $lang }}
+
+<section class="activity-group">
+  <div class="section-header">
+    <h2>{{ $data.regular.title }}</h2>
+    <p>{{ $data.regular.subtitle }}</p>
+  </div>
+  <div class="cards-grid two-col my-6">
+    {{ range $data.regular.items }}
+    <article class="card pillar-card activity-regular-card">
+      <div class="pillar-icon">{{ .icon }}</div>
+      <div class="meta-row">
+        <span class="badge">{{ .schedule }}</span>
+        {{ with .audience }}<span class="badge badge-accent">{{ . }}</span>{{ end }}
+      </div>
+      <h3>{{ .title }}</h3>
+      <p>{{ .description }}</p>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<hr style="border: 0; border-top: 1px solid var(--border); margin: 3rem 0;">
+
+<section class="activity-group">
+  <div class="section-header">
+    <h2>{{ $data.other.title }}</h2>
+    <p>{{ $data.other.subtitle }}</p>
+  </div>
+  <div class="cards-grid three-col my-6">
+    {{ range $data.other.items }}
+    <article class="card pillar-card">
+      <div class="pillar-icon">{{ .icon }}</div>
+      {{ with .tag }}<span class="badge">{{ . }}</span>{{ end }}
+      <h3>{{ .title }}</h3>
+      <p>{{ .description }}</p>
+    </article>
+    {{ end }}
+  </div>
+</section>

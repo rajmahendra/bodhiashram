@@ -1,0 +1,44 @@
+en:
+  title: "Voices from Our Community"
+  subtitle: "Reflections from participants, families, and seekers practicing at Bodhiashram in Alathur."
+  items:
+    - name: "Radhakrishnan Nair"
+      role: "Retired Teacher, Alathur"
+      program: "Monday Morning Yogasana"
+      featured: true
+      quote: "Joining the Monday 5:00 AM Yogasana session at Bodhiashram transformed my sleep quality and knee mobility within two months. The calm morning atmosphere here is a blessing for our town."
+    - name: "Meera Menon"
+      role: "Homemaker & Volunteer, Palakkad"
+      program: "Women's Evening Yogasana & 2nd Saturday Market"
+      featured: true
+      quote: "The daily 4:30 PM women's Yogasana class gave me renewed energy, and the 2nd Saturday community lunch and exhibition lets us share our homemade organic products with neighbors."
+    - name: "Arjun Krishnan"
+      role: "College Student, Alathur"
+      program: "Saturday Satsang & Emotional Well-Being Workshop"
+      featured: true
+      quote: "Attending the Saturday Bhagavad Gita and Yoga Darshana Pathanam alongside the two-day Emotional Well-Being Workshop gave me clarity, empathy, and confidence in daily life."
+    - name: "Dr. Lakshmi Narayanan"
+      role: "Ayurveda Practitioner, Thrissur"
+      program: "Ritucharya Nutrition & Nature Cure"
+      featured: false
+      quote: "Bodhi Village Foundation bridges classical Hatha Yoga and Ayurvedic Ritucharya nutrition with practical organic farming. Their work in Alathur since 2005 is deeply inspiring."
+
+ml:
+  title: "പങ്കാളികളുടെ അനുഭവക്കുറിപ്പുകൾ"
+  subtitle: "ആലത്തൂർ ബോധിആശ്രമത്തിലെ പരിശീലനങ്ങളിൽ പങ്കെടുത്തവരുടെ വാക്കുകൾ."
+  items:
+    - name: "രാധാകൃഷ്ണൻ നായർ"
+      role: "റിട്ടയേർഡ് അധ്യാപകൻ, ആലത്തൂർ"
+      program: "തിങ്കളാഴ്ച പ്രഭാത യോഗാസനം"
+      featured: true
+      quote: "ബോധിആശ്രമത്തിലെ പ്രഭാത യോഗാസന പരിശീലനത്തിൽ ചേർന്നതിന് ശേഷം എന്റെ ഉറക്കവും ശാരീരിക ഉന്മേഷവും വളരെയധികം മെച്ചപ്പെട്ടു."
+    - name: "മീര മേനോൻ"
+      role: "വീട്ടമ്മ & സന്നദ്ധപ്രവർത്തക, പാലക്കാട്"
+      program: "വനിതകളുടെ സായാഹ്ന യോഗ & രണ്ടാം ശനി കൂട്ടായ്മ"
+      featured: true
+      quote: "വൈകുന്നേരത്തെ വനിതാ യോഗാസന ക്ലാസും രണ്ടാം ശനിയാഴ്ചയിലെ കൂട്ടായ്മയും ഉൽപ്പന്ന പ്രദർശന വേദിയും ഞങ്ങൾക്ക് വലിയ പ്രചോദനമാണ്."
+    - name: "അർജുൻ കൃഷ്ണൻ"
+      role: "വിദ്യാർത്ഥി, ആലത്തൂർ"
+      program: "ശനിയാഴ്ച സത്സംഗം & ഗീതാപഠനം"
+      featured: true
+      quote: "ശനിയാഴ്ചകളിലെ ഭഗവദ്ഗീത, യോഗദർശന പഠനം മനസ്സിന് വ്യക്തതയും ആത്മവിശ്വാസവും നൽകുന്നു."

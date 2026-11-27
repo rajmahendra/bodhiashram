@@ -1,0 +1,39 @@
+{{ $lang := .Page.Site.Language.Lang }}
+{{ $data := index hugo.Data.foundation_events $lang }}
+
+<h3>{{ $data.upcoming_title }}</h3>
+<div class="cards-grid two-col my-6">
+  {{ range where $data.events "status" "upcoming" }}
+  <article class="card event-card">
+    <div class="card-body">
+      <div class="meta-row">
+        <span class="badge">{{ .category }}</span>
+        <span>📅 {{ .date }}</span>
+      </div>
+      <h3>{{ .title }}</h3>
+      <p class="small-muted">⏰ {{ .time }} • 📍 {{ .location }}</p>
+      <p style="margin-top:0.6rem;">{{ .description }}</p>
+      {{ with .registration_link }}
+      <a href="{{ . }}" class="btn btn-primary" style="margin-top:0.8rem;">{{ i18n "register_event" }} →</a>
+      {{ end }}
+    </div>
+  </article>
+  {{ end }}
+</div>
+
+<h3 style="margin-top:2.5rem;">{{ $data.past_title }}</h3>
+<div class="cards-grid two-col my-6">
+  {{ range where $data.events "status" "past" }}
+  <article class="card event-card past-event">
+    <div class="card-body">
+      <div class="meta-row">
+        <span class="badge">{{ .category }}</span>
+        <span>📅 {{ .date }}</span>
+      </div>
+      <h4>{{ .title }}</h4>
+      <p class="small-muted">📍 {{ .location }}</p>
+      <p style="margin-top:0.5rem;">{{ .description }}</p>
+    </div>
+  </article>
+  {{ end }}
+</div>

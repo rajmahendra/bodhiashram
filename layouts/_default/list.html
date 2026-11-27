@@ -1,0 +1,35 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="container">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="hero-lead">{{ . }}</p>{{ end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {{ with .Content }}
+      <div class="prose mb-8">{{ . }}</div>
+    {{ end }}
+
+    {{ if or .Site.Taxonomies.categories .Site.Taxonomies.tags }}
+    <div class="taxonomy-bar">
+      <div>
+        <strong>{{ i18n "categories" }}:</strong>
+        {{ range $name, $taxonomy := .Site.Taxonomies.categories }}
+          <a href="{{ "categories/" | relLangURL }}{{ $name | urlize }}/" class="tag-chip">{{ $name }} ({{ $taxonomy.Count }})</a>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+
+    <div class="cards-grid three-col">
+      {{ range .Paginator.Pages }}
+        {{- partial "post-card.html" . -}}
+      {{ end }}
+    </div>
+
+    {{ template "_internal/pagination.html" . }}
+  </div>
+</section>
+{{ end }}

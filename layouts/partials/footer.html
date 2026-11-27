@@ -1,0 +1,44 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
+        <img src="{{ .Site.Params.logo | relURL }}" alt="Bodhiashram Logo" class="footer-logo" width="48" height="48">
+        <h3 style="margin-bottom:0;">Bodhiashram</h3>
+      </div>
+      <p>An initiative of <strong>{{ .Site.Params.foundationName }}</strong> (Established {{ .Site.Params.establishedYear }}), dedicated to nature-aligned living, Hatha Yoga, holistic healing, organic food, and community learning.</p>
+      <p class="footer-loc" style="margin-top:0.6rem;">📍 {{ .Site.Params.location }}</p>
+      <div style="margin-top:1rem;">
+        {{- partial "social-links.html" (dict "context" . "variant" "footer") -}}
+      </div>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        {{ range .Site.Menus.main }}
+          <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          {{ range .Children }}
+            <li style="padding-left:0.9rem;font-size:0.9rem;"><a href="{{ .URL }}">↳ {{ .Name }}</a></li>
+          {{ end }}
+        {{ end }}
+      </ul>
+    </div>
+
+    <div>
+      <h4>{{ i18n "follow_us" }}</h4>
+      <ul class="footer-links">
+        {{ range .Site.Params.social }}
+          <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">↗ {{ .name }}{{ with .handle }} ({{ . }}){{ end }}</a></li>
+        {{ end }}
+        <li><a href="{{ "index.xml" | relLangURL }}">📡 {{ i18n "subscribe_rss" }}</a></li>
+        <li><a href="{{ "sitemap.xml" | relURL }}">🗺️ XML Sitemap</a></li>
+        <li><a href="mailto:{{ .Site.Params.email }}">✉️ {{ .Site.Params.email }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {{ now.Year }} {{ .Site.Params.foundationName }} (Est. {{ .Site.Params.establishedYear }}, Alathur, Palakkad, Keralam). All rights reserved.</p>
+  </div>
+</footer>
+<script src="{{ "js/theme.js" | relURL }}"></script>
+<script src="{{ "js/search.js" | relURL }}" defer></script>

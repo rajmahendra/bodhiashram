@@ -1,0 +1,20 @@
+<article class="card post-card">
+  <a href="{{ .RelPermalink }}" class="card-img-link">
+    {{ $img := .Params.image | default "images/yoga-morning.jpg" }}
+    {{- partial "responsive-image.html" (dict "src" $img "alt" .Title "size" "720x480 webp q82") -}}
+  </a>
+  <div class="card-body">
+    <div class="meta-row">
+      {{ with .Params.categories }}
+        <span class="meta-cat">{{ index . 0 }}</span>
+      {{ end }}
+      <span>•</span>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+      <span>•</span>
+      <span>⏱ {{ i18n "reading_time" .ReadingTime }}</span>
+    </div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ .Summary | truncate 135 }}</p>
+    <a href="{{ .RelPermalink }}" class="read-more-link">{{ i18n "read_more" }} →</a>
+  </div>
+</article>

@@ -1,0 +1,14 @@
+{{ $lang := .Page.Site.Language.Lang }}
+{{ $data := index hugo.Data.testimonials $lang }}
+<div class="cards-grid two-col my-6">
+  {{ range $data.items }}
+  <blockquote class="card testimonial-card">
+    <p class="quote-text">“{{ .quote }}”</p>
+    <footer class="testimonial-author">
+      <strong>{{ .name }}</strong>
+      <span>{{ .role }}</span>
+      {{ with .program }}<span class="badge">{{ . }}</span>{{ end }}
+    </footer>
+  </blockquote>
+  {{ end }}
+</div>

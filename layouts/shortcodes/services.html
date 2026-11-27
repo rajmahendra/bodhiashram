@@ -1,0 +1,12 @@
+{{ $lang := .Page.Site.Language.Lang }}
+{{ $data := index hugo.Data.services $lang }}
+<div class="cards-grid three-col my-6">
+  {{ range $data.items }}
+  <article class="card pillar-card">
+    <div class="pillar-icon">{{ .icon }}</div>
+    {{ with .schedule }}<span class="badge">{{ . }}</span>{{ end }}
+    <h3>{{ .title }}</h3>
+    <p>{{ .description }}</p>
+  </article>
+  {{ end }}
+</div>

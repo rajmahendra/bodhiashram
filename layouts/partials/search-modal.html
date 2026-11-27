@@ -1,0 +1,26 @@
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
+  <div class="search-modal-backdrop" onclick="closeSearchModal()"></div>
+  <div class="search-modal-box">
+    <div class="search-modal-header">
+      <h3 id="search-modal-title">{{ i18n "search_title" }}</h3>
+      <button type="button" onclick="closeSearchModal()" aria-label="Close search">✕</button>
+    </div>
+
+    <input type="search" id="site-search-input" placeholder="{{ i18n "search_placeholder" }}" autocomplete="off">
+    <div id="site-search-results" class="search-results-list"></div>
+
+    <div class="google-search-box">
+      <p class="small-muted">Or search via Google:</p>
+      {{ if .Site.Params.googleCSE_ID }}
+        <script async src="https://cse.google.com/cse.js?cx={{ .Site.Params.googleCSE_ID }}"></script>
+        <div class="gcse-search"></div>
+      {{ else }}
+        <form action="https://www.google.com/search" method="get" target="_blank" class="google-fallback-form">
+          <input type="hidden" name="sitesearch" value="{{ .Site.BaseURL }}">
+          <input type="text" name="q" placeholder="Search bodhiashram.org on Google..." required>
+          <button type="submit" class="btn btn-outline">Google Search</button>
+        </form>
+      {{ end }}
+    </div>
+  </div>
+</div>

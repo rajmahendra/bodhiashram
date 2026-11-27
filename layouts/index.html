@@ -1,0 +1,113 @@
+{{ define "main" }}
+{{ $lang := .Site.Language.Lang }}
+{{ $activitiesData := index hugo.Data.activities $lang }}
+{{ $testimonialsData := index hugo.Data.testimonials $lang }}
+{{ $founderData := index hugo.Data.founder $lang }}
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <span class="badge">{{ .Site.Params.foundationName }} • Est. {{ .Site.Params.establishedYear }} • Alathur, Kerala</span>
+      <h1>{{ .Title }}</h1>
+      <p class="hero-lead">{{ .Params.subtitle | default .Site.Params.tagline }}</p>
+      <div class="hero-cta">
+        <a href="{{ "activities" | relLangURL }}" class="btn btn-primary">{{ i18n "explore_activities" }}</a>
+        <a href="{{ "foundation" | relLangURL }}" class="btn btn-outline">{{ .Site.Params.foundationName }} →</a>
+      </div>
+      <div style="margin-top:1.4rem;">
+        {{- partial "social-links.html" (dict "context" . "variant" "pills") -}}
+      </div>
+    </div>
+    <div class="hero-media">
+      {{- partial "responsive-image.html" (dict "src" "images/hero-ashram.jpg" "alt" "Bodhiashram in Alathur, Kerala" "size" "1200x800 webp q85" "loading" "eager") -}}
+    </div>
+  </div>
+</section>
+
+<!-- Regular Activities Highlight on Homepage -->
+<section class="section">
+  <div class="container">
+    <div class="section-header flex-between">
+      <div>
+        <h2>{{ $activitiesData.regular.title }}</h2>
+        <p>{{ $activitiesData.regular.subtitle }}</p>
+      </div>
+      <a href="{{ "activities" | relLangURL }}" class="btn btn-outline">{{ i18n "explore_activities" }} →</a>
+    </div>
+    <div class="cards-grid two-col">
+      {{ range first 4 $activitiesData.regular.items }}
+      <article class="card pillar-card activity-regular-card">
+        <div class="pillar-icon">{{ .icon }}</div>
+        <div class="meta-row">
+          <span class="badge">{{ .schedule }}</span>
+          {{ with .audience }}<span class="badge badge-accent">{{ . }}</span>{{ end }}
+        </div>
+        <h3>{{ .title }}</h3>
+        <p>{{ .description }}</p>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- Founder & YouTube Highlight Section -->
+<section class="section bg-warm">
+  <div class="container split-grid">
+    <div>
+      <span class="badge">{{ $founderData.role }}</span>
+      <h2>{{ $founderData.name }}</h2>
+      <p class="meta-cat" style="margin-bottom:0.8rem;">{{ $founderData.tagline }}</p>
+      <p>{{ $founderData.intro }}</p>
+      <div class="hero-cta" style="margin-top:1.2rem;">
+        <a href="{{ "founder" | relLangURL }}" class="btn btn-primary">{{ i18n "meet_founder" }} →</a>
+        <a href="{{ .Site.Params.youtubeChannel }}" target="_blank" rel="noopener" class="btn btn-outline">▶ {{ i18n "watch_youtube" }}</a>
+      </div>
+    </div>
+    <div>
+      {{- partial "youtube-embed.html" (.Params.featuredYoutubeID | default .Site.Params.featuredYoutubeID) -}}
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section on Home Page -->
+<section class="section">
+  <div class="container">
+    <div class="section-header flex-between">
+      <div>
+        <h2>{{ $testimonialsData.title }}</h2>
+        <p>{{ $testimonialsData.subtitle }}</p>
+      </div>
+      <a href="{{ "testimonials" | relLangURL }}" class="btn btn-outline">{{ i18n "view_all_testimonials" }} →</a>
+    </div>
+    <div class="cards-grid three-col">
+      {{ range where $testimonialsData.items "featured" true }}
+      <blockquote class="card testimonial-card">
+        <p class="quote-text">“{{ .quote }}”</p>
+        <footer class="testimonial-author">
+          <strong>{{ .name }}</strong>
+          <span>{{ .role }}</span>
+          {{ with .program }}<span class="badge">{{ . }}</span>{{ end }}
+        </footer>
+      </blockquote>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- Latest Blog Posts -->
+<section class="section bg-warm">
+  <div class="container">
+    <div class="section-header flex-between">
+      <div>
+        <h2>{{ i18n "recent_posts" }}</h2>
+      </div>
+      <a href="{{ "blog" | relLangURL }}" class="btn btn-outline">View All →</a>
+    </div>
+    <div class="cards-grid three-col">
+      {{ range first 3 (where .Site.RegularPages "Section" "blog") }}
+        {{- partial "post-card.html" . -}}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

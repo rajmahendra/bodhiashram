@@ -1,0 +1,12 @@
+{{ $lang := .Page.Site.Language.Lang }}
+<div class="photo-gallery-grid">
+  {{ range hugo.Data.gallery.items }}
+    {{ $cap := cond (eq $lang "ml") .caption_ml .caption_en }}
+    <figure class="gallery-card">
+      {{- partial "responsive-image.html" (dict "src" .image "alt" $cap "size" "800x600 webp q82") -}}
+      <figcaption>
+        <span class="meta-cat">{{ .category }}</span> — {{ $cap }}
+      </figcaption>
+    </figure>
+  {{ end }}
+</div>

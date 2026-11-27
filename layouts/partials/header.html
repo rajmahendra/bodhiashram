@@ -1,0 +1,89 @@
+{{ $ann := .Site.Params.announcement }}
+{{ if and $ann $ann.enabled }}
+  {{ $msg := cond (and (eq .Site.Language.Lang "ml") $ann.message_ml) $ann.message_ml $ann.message }}
+  {{ $targetLink := $ann.link | default ("/" | relLangURL) }}
+  <div class="top-highlighter-bar" style="background-color: {{ $ann.bgColor | default "#C97632" }}; color: {{ $ann.textColor | default "#FFFFFF" }};">
+    <a href="{{ $targetLink }}" class="top-highlighter-link" style="color: {{ $ann.textColor | default "#FFFFFF" }};">
+      {{ with $ann.badge }}<span class="highlighter-badge">{{ . }}</span>{{ end }}
+      <span class="highlighter-text">{{ $msg }}</span>
+    </a>
+  </div>
+{{ end }}
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="{{ "/" | relLangURL }}" class="brand">
+      <img src="{{ .Site.Params.logo | relURL }}" alt="Bodhiashram Logo" class="brand-logo" width="44" height="44">
+      <span class="brand-text">
+        <strong>Bodhiashram</strong>
+        <small>{{ .Site.Params.foundationName }}</small>
+      </span>
+    </a>
+
+    <button class="mobile-menu-btn" aria-label="Toggle Menu" onclick="document.getElementById('nav-menu').classList.toggle('open')">
+      ☰
+    </button>
+
+    <nav id="nav-menu" class="main-nav" aria-label="Primary Navigation">
+      <ul class="nav-list">
+        {{ $currentPage := . }}
+        {{ range .Site.Menus.main }}
+          {{ $hasChildren := gt (len .Children) 0 }}
+          {{ $isParentActive := or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) (eq $currentPage.RelPermalink .URL) }}
+          {{ if $hasChildren }}
+            {{ range .Children }}
+              {{ if or ($currentPage.IsMenuCurrent "main" .) (eq $currentPage.RelPermalink .URL) }}
+                {{ $isParentActive = true }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+          <li class="nav-item {{ if $hasChildren }}has-dropdown{{ end }}">
+            <a href="{{ .URL }}" class="nav-link {{ if $isParentActive }}active{{ end }}" {{ if $hasChildren }}aria-haspopup="true"{{ end }}>
+              {{ .Name }}{{ if $hasChildren }} <span class="caret" aria-hidden="true">▾</span>{{ end }}
+            </a>
+            {{ if $hasChildren }}
+              <ul class="dropdown-menu">
+                {{ range .Children }}
+                  {{ $isChildActive := or ($currentPage.IsMenuCurrent "main" .) (eq $currentPage.RelPermalink .URL) }}
+                  <li>
+                    <a href="{{ .URL }}" class="dropdown-link {{ if $isChildActive }}active{{ end }}">
+                      {{ .Name }}
+                    </a>
+                  </li>
+                {{ end }}
+              </ul>
+            {{ end }}
+          </li>
+        {{ end }}
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" onclick="toggleTheme()" title="{{ i18n "toggle_theme" }}" aria-label="{{ i18n "toggle_theme" }}">
+          <span id="theme-icon">🌙</span>
+        </button>
+
+        <button type="button" class="icon-btn" onclick="openSearchModal()" title="{{ i18n "search_title" }}" aria-label="{{ i18n "search_title" }}">
+          🔍
+        </button>
+
+        <div class="lang-switcher" aria-label="Language Switcher">
+          {{ if .IsTranslated }}
+            {{ range .AllTranslations }}
+              {{ $short := cond (eq .Language.Lang "ml") "മല" "EN" }}
+              <a href="{{ .RelPermalink }}" class="lang-pill {{ if eq .Language.Lang $.Language.Lang }}current{{ end }}" title="{{ .Language.Label }}">
+                {{ $short }}
+              </a>
+            {{ end }}
+          {{ else }}
+            {{ range site.Sites }}
+              {{ $short := cond (eq .Language.Lang "ml") "മല" "EN" }}
+              <a href="{{ .Home.RelPermalink }}" class="lang-pill {{ if eq .Language.Lang $.Language.Lang }}current{{ end }}" title="{{ .Language.Label }}">
+                {{ $short }}
+              </a>
+            {{ end }}
+          {{ end }}
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>

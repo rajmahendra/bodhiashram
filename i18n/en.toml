@@ -1,0 +1,34 @@
+[read_more]
+other = "Read Article"
+[reading_time]
+other = "{{ .Count }} min read"
+[words_count]
+other = "{{ .Count }} words"
+[categories]
+other = "Categories"
+[tags]
+other = "Tags"
+[search_placeholder]
+other = "Search articles, yoga, satsang, activities..."
+[search_title]
+other = "Search Bodhiashram"
+[recent_posts]
+other = "Latest Reflections & Updates"
+[explore_activities]
+other = "Explore Activities"
+[watch_youtube]
+other = "Watch on YouTube"
+[subscribe_rss]
+other = "RSS Feed"
+[comments_heading]
+other = "Community Reflections & Comments"
+[view_all_testimonials]
+other = "Read All Testimonials"
+[register_event]
+other = "Register / Enquire"
+[toggle_theme]
+other = "Toggle Dark / Light Mode"
+[follow_us]
+other = "Follow & Connect"
+[meet_founder]
+other = "Meet the Founder"

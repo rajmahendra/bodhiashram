@@ -1,0 +1,208 @@
+baseURL = "https://bodhiashram.org/"
+relativeURLs = true
+title = "Bodhiashram | Bodhi Village Foundation"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+enableGitInfo = false
+summaryLength = 30
+
+[pagination]
+  pagerSize = 6
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML", "RSS"]
+  term = ["HTML", "RSS"]
+
+[sitemap]
+  changefreq = "weekly"
+  filename = "sitemap.xml"
+  priority = 0.7
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[params]
+  tagline = "Nature-Aligned Living, Hatha Yoga, Holistic Healing & Community Learning in Alathur, Palakkad"
+  foundationName = "Bodhi Village Foundation"
+  founderName = "Krishna Kumar"
+  establishedYear = "2005"
+  registrationType = "Section 8 Non-Profit Company"
+  location = "Bodhi, Alathur, Palakkad, Keralam – 678541, India"
+  email = "bodhialathur@gmail.com"
+  logo = "images/bodhi-logo.jpg"
+  featuredImage = "images/hero-ashram.jpg"
+  favicon = "favicon.ico"
+  youtubeChannel = "https://www.youtube.com/@bodhialathur729"
+  featuredYoutubeID = "ypZ2dCvbbXQ"
+  googleSiteVerification = "REPLACE_WITH_YOUR_GOOGLE_SEARCH_CONSOLE_CODE"
+  googleCSE_ID = ""
+
+  [[params.social]]
+    name = "YouTube"
+    icon = "youtube"
+    url = "https://www.youtube.com/@bodhialathur729"
+    handle = "@bodhialathur729"
+  [[params.social]]
+    name = "Facebook"
+    icon = "facebook"
+    url = "https://www.facebook.com/bodhi.alathur/"
+    handle = "bodhi.alathur"
+  [[params.social]]
+    name = "Instagram"
+    icon = "instagram"
+    url = "https://www.instagram.com/bodhiashram/"
+    handle = "@bodhiashram"
+  [[params.social]]
+    name = "Justdial"
+    icon = "justdial"
+    url = "https://www.justdial.com/Palakkad/Bodhi-yoga-centre-Alathur-Palakkad/9999PX491-X491-200703023833-U2I8_BZDET"
+    handle = "Bodhi Yoga Centre, Alathur"
+
+  [params.announcement]
+    enabled = true
+    badge = "Bodhiashram"
+    message = "Established in 2005 in Alathur, Palakkad — Hatha Yoga, Holistic Healing, Organic Living & Community Programs. Explore →"
+    message_ml = "2005 മുതൽ പാലക്കാട് ആലത്തൂരിൽ പ്രവർത്തിക്കുന്ന ബോധി വില്ലേജ് ഫൗണ്ടേഷൻ — യോഗ, പ്രകൃതിചികിത്സ, ജൈവജീവിതം. കൂടുതൽ അറിയുക →"
+    link = "/foundation/"
+    bgColor = "#C97632"
+    textColor = "#FFFFFF"
+
+  [params.comments]
+    enabled = true
+    provider = "giscus"
+    repo = "YOUR_GITHUB_USER/bodhiashram-discussions"
+    repoId = "YOUR_REPO_ID"
+    category = "Announcements"
+    categoryId = "YOUR_CATEGORY_ID"
+
+[languages]
+  [languages.en]
+    label = "EN"
+    locale = "en-IN"
+    weight = 1
+    title = "Bodhiashram | Bodhi Village Foundation"
+    [languages.en.params]
+      description = "Established in 2005 in Alathur, Palakkad by Krishna Kumar, Bodhi Village Foundation and Bodhiashram promote Hatha Yoga, Pranayama, Siddha & Nature Cure, organic vegan/millet nutrition, and community empowerment."
+    [[languages.en.menu.main]]
+      name = "Home"
+      pageRef = "/"
+      weight = 10
+    [[languages.en.menu.main]]
+      identifier = "about-group"
+      name = "About Us"
+      pageRef = "/about"
+      weight = 20
+      [[languages.en.menu.main]]
+        parent = "about-group"
+        name = "About Bodhiashram"
+        pageRef = "/about"
+        weight = 21
+      [[languages.en.menu.main]]
+        parent = "about-group"
+        name = "Bodhi Village Foundation"
+        pageRef = "/foundation"
+        weight = 22
+      [[languages.en.menu.main]]
+        parent = "about-group"
+        name = "Founder — Krishna Kumar"
+        pageRef = "/founder"
+        weight = 23
+      [[languages.en.menu.main]]
+        parent = "about-group"
+        name = "Our Team"
+        pageRef = "/team"
+        weight = 24
+    [[languages.en.menu.main]]
+      name = "Activities"
+      pageRef = "/activities"
+      weight = 30
+    [[languages.en.menu.main]]
+      name = "Testimonials"
+      pageRef = "/testimonials"
+      weight = 40
+    [[languages.en.menu.main]]
+      name = "Blog"
+      pageRef = "/blog"
+      weight = 50
+    [[languages.en.menu.main]]
+      name = "Gallery"
+      pageRef = "/gallery"
+      weight = 60
+    [[languages.en.menu.main]]
+      name = "Contribute"
+      pageRef = "/contribute"
+      weight = 70
+    [[languages.en.menu.main]]
+      name = "Contact"
+      pageRef = "/contact"
+      weight = 80
+
+  [languages.ml]
+    label = "മല"
+    locale = "ml-IN"
+    weight = 2
+    title = "ബോധിആശ്രമം | ബോധി വില്ലേജ് ഫൗണ്ടേഷൻ"
+    [languages.ml.params]
+      description = "2005-ൽ കൃഷ്ണ കുമാർ ആലത്തൂരിൽ സ്ഥാപിച്ച ബോധി വില്ലേജ് ഫൗണ്ടേഷന്റെ യോഗ, പ്രകൃതിചികിത്സ, ജൈവജീവിത, സാമൂഹിക ശാക്തീകരണ സംരംഭമാണ് ബോധിആശ്രമം."
+    [[languages.ml.menu.main]]
+      name = "ഹോം"
+      pageRef = "/"
+      weight = 10
+    [[languages.ml.menu.main]]
+      identifier = "about-group"
+      name = "ഞങ്ങളെക്കുറിച്ച്"
+      pageRef = "/about"
+      weight = 20
+      [[languages.ml.menu.main]]
+        parent = "about-group"
+        name = "ബോധിആശ്രമത്തെക്കുറിച്ച്"
+        pageRef = "/about"
+        weight = 21
+      [[languages.ml.menu.main]]
+        parent = "about-group"
+        name = "ബോധി വില്ലേജ് ഫൗണ്ടേഷൻ"
+        pageRef = "/foundation"
+        weight = 22
+      [[languages.ml.menu.main]]
+        parent = "about-group"
+        name = "സ്ഥാപകൻ — കൃഷ്ണ കുമാർ"
+        pageRef = "/founder"
+        weight = 23
+      [[languages.ml.menu.main]]
+        parent = "about-group"
+        name = "ഞങ്ങളുടെ ടീം"
+        pageRef = "/team"
+        weight = 24
+    [[languages.ml.menu.main]]
+      name = "പ്രവർത്തനങ്ങൾ"
+      pageRef = "/activities"
+      weight = 30
+    [[languages.ml.menu.main]]
+      name = "അനുഭവക്കുറിപ്പുകൾ"
+      pageRef = "/testimonials"
+      weight = 40
+    [[languages.ml.menu.main]]
+      name = "ബ്ലോഗ്"
+      pageRef = "/blog"
+      weight = 50
+    [[languages.ml.menu.main]]
+      name = "ഗാലറി"
+      pageRef = "/gallery"
+      weight = 60
+    [[languages.ml.menu.main]]
+      name = "സഹകരിക്കുക"
+      pageRef = "/contribute"
+      weight = 70
+    [[languages.ml.menu.main]]
+      name = "ബന്ധപ്പെടുക"
+      pageRef = "/contact"
+      weight = 80

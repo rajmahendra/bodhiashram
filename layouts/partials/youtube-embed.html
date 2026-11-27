@@ -1,0 +1,19 @@
+{{ $raw := . }}
+{{ $id := $raw }}
+{{ if in $raw "youtube.com/shorts/" }}
+  {{ $id = index (split (index (split $raw "/shorts/") 1) "?") 0 }}
+{{ else if in $raw "youtu.be/" }}
+  {{ $id = index (split (index (split $raw "youtu.be/") 1) "?") 0 }}
+{{ else if in $raw "v=" }}
+  {{ $id = index (split (index (split $raw "v=") 1) "&") 0 }}
+{{ end }}
+<div class="video-wrapper">
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/{{ $id }}"
+    title="Bodhiashram YouTube Video"
+    loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>

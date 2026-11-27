@@ -1,0 +1,54 @@
+{{ define "main" }}
+<article class="single-page">
+  <header class="page-hero">
+    <div class="container narrow">
+      {{ with .Params.categories }}
+        <div class="taxonomy-pills">
+          {{ range . }}
+            <a href="{{ "categories/" | relLangURL }}{{ . | urlize }}/" class="badge">{{ . }}</a>
+          {{ end }}
+        </div>
+      {{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="hero-lead">{{ . }}</p>{{ end }}
+      {{ if eq .Section "blog" }}
+      <div class="meta-row center">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        <span>•</span>
+        <span>⏱ {{ i18n "reading_time" .ReadingTime }} ({{ i18n "words_count" .WordCount }})</span>
+        {{ with .Params.author }}<span>• By {{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+  </header>
+
+  {{ with .Params.image }}
+  <div class="container narrow featured-banner">
+    {{- partial "responsive-image.html" (dict "src" . "alt" $.Title "size" "1100x600 webp q85" "loading" "eager") -}}
+  </div>
+  {{ end }}
+
+  <div class="container {{ if .Params.wide }}wide-prose{{ else }}narrow{{ end }} prose">
+    {{ .Content }}
+
+    {{ with .Params.youtube_id }}
+      <div class="my-8">
+        {{- partial "youtube-embed.html" . -}}
+      </div>
+    {{ end }}
+
+    {{ with .Params.tags }}
+    <div class="tags-footer">
+      <strong>{{ i18n "tags" }}:</strong>
+      {{ range . }}
+        <a href="{{ "tags/" | relLangURL }}{{ . | urlize }}/" class="tag-chip">#{{ . }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    {{ if eq .Section "blog" }}
+      {{- partial "comments.html" . -}}
+    {{ end }}
+  </div>
+</article>
+{{ end }}

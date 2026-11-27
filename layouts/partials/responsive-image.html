@@ -1,0 +1,20 @@
+{{ $rawSrc := .src | default "images/hero-ashram.jpg" }}
+{{ $src := strings.TrimPrefix "/" $rawSrc }}
+{{ $alt := .alt | default "Bodhiashram image" }}
+{{ $size := .size | default "800x540 jpg q85" }}
+{{ $jpgSize := replace $size "webp" "jpg" }}
+{{ $class := .class | default "w-full h-full object-cover" }}
+{{ $loading := .loading | default "lazy" }}
+
+{{ $img := resources.Get $src }}
+{{ if $img }}
+  {{ $processed := $img.Fill $jpgSize }}
+  <img src="{{ $processed.RelPermalink }}"
+       alt="{{ $alt }}"
+       width="{{ $processed.Width }}"
+       height="{{ $processed.Height }}"
+       class="{{ $class }}"
+       loading="{{ $loading }}">
+{{ else }}
+  <img src="{{ $src | relURL }}" alt="{{ $alt }}" class="{{ $class }}" loading="{{ $loading }}">
+{{ end }}

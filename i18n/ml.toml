@@ -1,0 +1,34 @@
+[read_more]
+other = "കൂടുതൽ വായിക്കുക"
+[reading_time]
+other = "{{ .Count }} മിനിറ്റ് വായന"
+[words_count]
+other = "{{ .Count }} വാക്കുകൾ"
+[categories]
+other = "വിഭാഗങ്ങൾ"
+[tags]
+other = "ടാഗുകൾ"
+[search_placeholder]
+other = "ലേഖനങ്ങൾ, യോഗ, സത്സംഗം തിരയുക..."
+[search_title]
+other = "ബോധിആശ്രമത്തിൽ തിരയുക"
+[recent_posts]
+other = "പുതിയ ലേഖനങ്ങളും വിശേഷങ്ങളും"
+[explore_activities]
+other = "പ്രവർത്തനങ്ങൾ കാണുക"
+[watch_youtube]
+other = "യൂട്യൂബിൽ കാണുക"
+[subscribe_rss]
+other = "ആർ.എസ്.എസ് (RSS)"
+[comments_heading]
+other = "അഭിപ്രായങ്ങൾ"
+[view_all_testimonials]
+other = "എല്ലാ അനുഭവക്കുറിപ്പുകളും കാണുക"
+[register_event]
+other = "രജിസ്റ്റർ ചെയ്യുക"
+[toggle_theme]
+other = "ഡാർക്ക് / ലൈറ്റ് മോഡ് മാറ്റുക"
+[follow_us]
+other = "സോഷ്യൽ മീഡിയയിൽ പിന്തുടരുക"
+[meet_founder]
+other = "സ്ഥാപകനെ പരിചയപ്പെടാം"

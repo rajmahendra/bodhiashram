@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+  {{- partial "head.html" . -}}
+  <script>
+    (function() {
+      const saved = localStorage.getItem('bodhi-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = (saved === 'dark' || (!saved && prefersDark)) ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  {{- partial "header.html" . -}}
+  <main id="main-content">
+    {{- block "main" . }}{{- end }}
+  </main>
+  {{- partial "search-modal.html" . -}}
+  {{- partial "footer.html" . -}}
+</body>
+</html>

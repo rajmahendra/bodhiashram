@@ -1,0 +1,60 @@
+{{ $lang := .Page.Site.Language.Lang }}
+{{ $t := index hugo.Data.team $lang }}
+
+<!-- Top 5 Core Leadership & Facilitators -->
+<section class="team-section">
+  <div class="section-header">
+    <h2>{{ $t.core_title }}</h2>
+    <p>{{ $t.core_subtitle }}</p>
+  </div>
+  <div class="cards-grid team-core-grid my-6">
+    {{ range $t.core_members }}
+    <article class="card team-card core-member-card">
+      <div class="team-photo-wrap">
+        {{- partial "responsive-image.html" (dict "src" .photo "alt" .name "size" "500x500 webp q85") -}}
+      </div>
+      <div class="card-body center-text">
+        <h3>{{ .name }}</h3>
+        <p class="meta-cat" style="margin-bottom:0.85rem;">{{ .role }}</p>
+        {{ with .social }}
+        <div class="team-social-row">
+          {{ range . }}
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="tag-chip team-social-pill">{{ .platform }}</a>
+          {{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<hr style="border: 0; border-top: 1px solid var(--border); margin: 3.5rem 0;">
+
+<!-- Bottom Volunteers Section -->
+<section class="team-section">
+  <div class="section-header">
+    <h2>{{ $t.volunteers_title }}</h2>
+    <p>{{ $t.volunteers_subtitle }}</p>
+  </div>
+  <div class="cards-grid four-col-team my-6">
+    {{ range $t.volunteers }}
+    <article class="card team-card volunteer-card">
+      <div class="team-photo-wrap">
+        {{- partial "responsive-image.html" (dict "src" .photo "alt" .name "size" "450x450 webp q82") -}}
+      </div>
+      <div class="card-body center-text">
+        <h4>{{ .name }}</h4>
+        <p class="small-muted" style="margin-bottom:0.75rem;">{{ .role }}</p>
+        {{ with .social }}
+        <div class="team-social-row">
+          {{ range . }}
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="tag-chip team-social-pill">{{ .platform }}</a>
+          {{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</section>
