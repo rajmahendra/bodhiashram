@@ -3,7 +3,7 @@ en:
   core_subtitle: "The dedicated individuals guiding yoga, holistic healing, organic living, and community empowerment at Bodhi Village Foundation."
   core_members:
     - name: "Krishna Kumar"
-      photo: "images/founder-krishna.jpg"
+      photo: "images/team/krishna.pgn"
       role: "Founder & Chief Yoga Facilitator"
       social:
         - platform: "YouTube"
@@ -14,9 +14,9 @@ en:
           url: "https://www.instagram.com/bodhiashram/"
         - platform: "Email"
           url: "mailto:bodhialathur@gmail.com"
-    - name: "Core Team Member 2"
-      photo: "images/team-2.jpg"
-      role: "Director & Holistic Wellness Coordinator"
+    - name: "Beena Krishnakumar"
+      photo: "images/team/beena.png"
+      role: "Director"
       social:
         - platform: "Facebook"
           url: "https://www.facebook.com/bodhi.alathur/"
